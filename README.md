@@ -4,7 +4,7 @@ Carl Curran and Thien Ngan Nguyen
 ## Project Description
 The Coffee Shop Inventory and Sales Management System uses a Python class to interact with a database that helps a small 
 coffee shop manage item sales, ingredients, inventory purchases and vendor information in one place.
-For Project Step 4, we created a Python class called `CoffeeShopDAO` that uses SQL queries to access our eight database
+For the Project, we created a Python class called `CoffeeShopDAO` that uses SQL queries to access our eight database
 tables. The class includes SELECT methods for all eight tables and INSERT, UPDATE and DELETE methods for the 
 `ItemIngredients` intersection table.
 We also created a Python test script to call these methods and check that they work correctly.
@@ -12,12 +12,13 @@ We also created a Python test script to call these methods and check that they w
 ## Project Files
 If the git repository is cloned, the following files are included:
 - `sql/DDL.sql` – Creates the eight database tables and inserts sample data.
-- `sql/DML.sql` – Contains the SELECT, INSERT, UPDATE and DELETE queries.
+- `sql/DML.sql` – Contains the SELECT, INSERT, UPDATE and DELETE queries, and enhancements for step 5.
+- `sql/plsql.sql` – Contains the PL/SQL procedures for the eight SELECT methods and the INSERT, UPDATE and DELETE methods for `ItemIngredients`. Also includes enhancements for step 5.
 - `src/coffeeshop_database.py` – Contains the `CoffeeShopDAO` Python class.
 - `tests/database_test.py` – Tests the required database methods.
 - `CLI_OUT.txt` – Contains the actual command-line output from our tests.
 - `requirements.txt` – Lists the Python packages needed for the project.
-- `Group37_Step4_Draft.pdf` – Contains the updated project report, ERD, schema and sample data.
+- `Group37_Step5.pdf` – Contains the updated project report, ERD, schema and sample data.
 
 If the files are unzipped, the same files are individually available.
 
@@ -138,7 +139,6 @@ We used our previous CS 340 project drafts and class materials to design the dat
 intersection tables and CRUD operations.
 Other materials:
 - Oregon State University CS 340 course explorations and assignment instructions.
-- Our Group 37 Project Step 1 and Step 2 submissions.
 - The group's earlier Python code and SQL files.
 - Grammerly was not used in this ReadMe
 - AI was not used for code development, the work is our own.

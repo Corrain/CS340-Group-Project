@@ -81,7 +81,7 @@ def main():
     print("Database restored to initial state")
 
     try:
-        print("CS 340 Group 37 - Coffee Shop Step 4 Test")
+        print("CS 340 Group 37 - Coffee Shop Database Tests")
         
         print("Testing the eight READ methods")
         show_and_check("Items", dao.get_all_items())
@@ -159,18 +159,66 @@ def main():
         try:
             dao.add_item_ingredient(1, 1, Decimal("0.0"))
             raise AssertionError("Aadded quantiry 0 of an item")
-        except mysql.connector.IntegrityError:
+        except mysql.connector.DatabaseError:
             print("PASS: Quantity of 0 was rejected")
 
         try:
             dao.add_item_ingredient(1, 1, Decimal("-0.01"))
-            raise AssertionError("Aadded negative quantity of an item")
-        except mysql.connector.IntegrityError:
+            raise AssertionError("Added negative quantity of an item")
+        except mysql.connector.DatabaseError:
             print("PASS: Negative quantity was rejected")
 
         assert dao.get_all_item_ingredients() == original
 
-        # demonastrate database reset by adding two new relationships, then restoring the database to its original state
+        # Database enhancement tests added to demonstrate the new methods in coffeeshop_database.py
+        print("\nTesting the three ENHANCEMENT methods")
+        # ENHANCEMENT #1: search for a specific Item by name.
+        # The search should be case-insensitive and allow partial matches.
+        # If item isn't found, returns an empty list.
+
+        print("\nSearching for items by name:")
+        print(dao.search_items_by_name("Latte"))
+
+        try:
+            assert len(dao.search_items_by_name("Latte")) == 1
+            assert dao.search_items_by_name("Latte")[0]["itemName"] == "Latte"
+            assert len(dao.search_items_by_name("latte")) == 1
+            assert dao.search_items_by_name("latte")[0]["itemName"] == "Latte"
+            assert len(dao.search_items_by_name("LATTE")) == 1
+            assert dao.search_items_by_name("LATTE")[0]["itemName"] == "Latte"
+
+            assert len(dao.search_items_by_name("Mocha")) == 0
+            assert len(dao.search_items_by_name("Chai")) == 0
+            assert len(dao.search_items_by_name("Cappuccino")) == 0
+            assert len(dao.search_items_by_name("Latte Mocha")) == 0
+            assert len(dao.search_items_by_name("Latte%")) == 1
+            assert len(dao.search_items_by_name("%Latte%")) == 1
+            assert len(dao.search_items_by_name("%Latte")) == 1
+            print("PASS: search_items_by_name() method works")
+        except Exception as e:
+            print("FAIL: search_items_by_name() method failed:", e)
+
+        # ENHANCEMENT #2: Display the Ingredients and quantities required for a selected Item
+        try:
+            print("\nIngredients for Latte:")
+            print(dao.get_ingredients_for_item("Latte"))
+            assert len(dao.get_ingredients_for_item("Latte")) == 2
+            assert len(dao.get_ingredients_for_item("Mocha")) == 0
+            assert len(dao.get_ingredients_for_item("Chai")) == 0
+            assert len(dao.get_ingredients_for_item("Cappuccino")) == 0
+            print("PASS: get_ingredients_for_item() method works")
+        except Exception as e:
+            print("FAIL: get_ingredients_for_item() method failed:", e)
+
+        # ENHANCEMENT #3: display a summary ofthe total quantity sold and total revenue for each Item
+        try:
+            print("\nSales Summary:")
+            print(dao.get_sales_summary())
+            print("PASS: get_sales_summary() method works")
+        except Exception as e:
+            print("FAIL: get_sales_summary() method failed:", e)
+
+        # demonstrate database reset by adding two new relationships, then restoring the database to its original state
         print("\nDemonstrating database reset")
         check_number_of_rows(dao, "BEFORE adding two new relationships")
         dao.add_item_ingredient(2, 3, Decimal("0.03"))

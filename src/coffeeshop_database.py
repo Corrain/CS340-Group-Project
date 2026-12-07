@@ -172,3 +172,31 @@ class CoffeeShopDAO(object):
         except mysql.connector.Error:
             self._rollback()
             raise
+
+    # ENHANCEMENT #1: search for a specific Item by name.
+    # If item is not found, return an empty list. The search should be case-insensitive and allow partial matches.
+    def search_items_by_name(self, item_name):
+        '''Search for items by name.'''
+        query = "CALL sp_SearchItemsByName(%s)"
+        self.cursor.execute(query, (item_name,))
+        rows = self.cursor.fetchall()
+        self.cursor.nextset()
+        return rows
+
+    # ENHANCEMENT #2: Display the Ingredients and quantities required for a selected Item
+    def get_ingredients_for_item(self, item_name):
+        '''Get the ingredients and quantities required for a selected item.'''
+        query = "CALL sp_GetIngredientsForItem(%s)"
+        self.cursor.execute(query, (item_name,))
+        rows = self.cursor.fetchall()
+        self.cursor.nextset()
+        return rows
+
+    # ENHANCEMENT #3: display a summary ofthe total quantity sold and total revenue for each Item
+    def get_sales_summary(self):
+        '''Get a summary of the total quantity sold and total revenue for each item.'''
+        query = "CALL sp_GetSalesSummary()"
+        self.cursor.execute(query)
+        rows = self.cursor.fetchall()
+        self.cursor.nextset()
+        return rows
