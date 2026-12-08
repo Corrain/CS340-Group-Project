@@ -4,10 +4,10 @@ Carl Curran and Thien Ngan Nguyen
 ## Project Description
 The Coffee Shop Inventory and Sales Management System uses a Python class to interact with a database that helps a small 
 coffee shop manage item sales, ingredients, inventory purchases and vendor information in one place.
-For the Project, we created a Python class called `CoffeeShopDAO` that uses SQL queries to access our eight database
-tables. The class includes SELECT methods for all eight tables and INSERT, UPDATE and DELETE methods for the 
-`ItemIngredients` intersection table.
-We also created a Python test script to call these methods and check that they work correctly.
+For the Project, we created a Python class called `CoffeeShopDAO` that uses stored procedures to access our eight database
+tables. The class includes procedures for both the SELECT methods for all eight tables and the INSERT, UPDATE and DELETE methods for the `ItemIngredients` intersection table.
+We also created a Python test script to call these procedures and check that they work correctly.
+Additionally we've implemented a reset procedure to drop and restore the original sample data, and three enhancements: searching for items by name and searching for ingredients of a specified item by name, and producing a summary of sales data.
 
 ## Project Files
 If the git repository is cloned, the following files are included:
@@ -25,9 +25,9 @@ If the files are unzipped, the same files are individually available.
 ## Getting Started
 ### Requirements
 To run our application, you need:
-- Python 3
-- MySQL or MariaDB
-- The python package `mysql-connector-python`
+- Python Version: 3.13.14
+- MySQL or MariaDB Version: 11.8.8
+- The python package `mysql-connector-python` Version: 26.10.0
 - A terminal or code editor such as VS Code
 
 Follow best practice and create a virtual environment before installing the required packages.
@@ -61,21 +61,25 @@ or if using MariaDB:
 If cloned from the repository, run:
 
 `mysql -h 127.0.0.1 -u root -p cs340_coffee_shop < sql/DDL.sql`
-`mysql -h 127.0.0.1 -u root -p cs340_coffee_shop < sql/DML.sql`
+
+`mysql -h 127.0.0.1 -u root -p cs340_coffee_shop < sql/plsql.sql`
 
 or if using MariaDB:
 
 `mariadb -h 127.0.0.1 -u root -p cs340_coffee_shop < sql/DDL.sql`
-`mariadb -h 127.0.0.1 -u root -p cs340_coffee_shop < sql/DML.sql`
+
+`mariadb -h 127.0.0.1 -u root -p cs340_coffee_shop < sql/plsql.sql`
 
 If unzipped, run:
 
 `mysql -h 127.0.0.1 -u root -p cs340_coffee_shop < DDL.sql`
+
 `mysql -h 127.0.0.1 -u root -p cs340_coffee_shop < plsql.sql`
 
 or if using MariaDB:
 
 `mariadb -h 127.0.0.1 -u root -p cs340_coffee_shop < DDL.sql`
+
 `mariadb -h 127.0.0.1 -u root -p cs340_coffee_shop < plsql.sql`
 
 Enter your MySQL password when prompted.
