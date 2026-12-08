@@ -174,7 +174,7 @@ class CoffeeShopDAO(object):
             raise
 
     # ENHANCEMENT #1: search for a specific Item by name.
-    # If item is not found, return an empty list. The search should be case-insensitive and allow partial matches.
+    # If item is not found, return an empty list. The search should be case-insensitive.
     def search_items_by_name(self, item_name):
         '''Search for items by name.'''
         query = "CALL sp_SearchItemsByName(%s)"
